@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Vendas</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #000000b4;
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background-color: #ff0000;
+      color: rgb(255, 255, 255);
+      padding: 15px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    main {
+      width: 90%;
+      max-width: 900px;
+      margin: 20px auto;
+      background: rgb(0, 0, 0);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .produtos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .produto {
+      color: rgb(0, 0, 0);
+      border: 1px solid #ddd;
+      padding: 10px;
+      width: 200px;
+      text-align: center;
+      border-radius: 6px;
+      background-color: #fafafa;
+    }
+    .produto img {
+      width: 100%;
+      height: 140px;
+      object-fit: scale-down;
+      border-radius: 4px;
+    }
+    .produto h3 {
+      margin: 8px 0 4px 0;
+      font-size: 16px;
+    }
+    .produto p {
+      margin: 2px 0;
+      color: #555;
+    }
+    .produto:hover {
+      background-color: #ff0000;
+    }
+    button {
+      margin-top: 8px;
+      background-color: #ff0000;
+      color: rgb(255, 255, 255);
+      border: none;
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #000000;
+    }
+    #carrinho {
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+      padding-top: 15px;
+    }
+    #carrinho ul {
+      list-style: none;
+      padding: 0;
+    }
+    #carrinho li {
+      margin-bottom: 6px;
+    }
+    #total {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Catálogo de Vendas</h1>
+  </header>
+
+  <main>
+    <h2>Produtos</h2>
+    <div class="produtos">
+      <div class="produto">
+        <img src="https://th.bing.com/th/id/OPHS.XoePAbtvbzP4ug474C474?w=248&h=248&o=5&pid=21.1" alt="Camisa">
+        <h3>Camisa Flamengo</h3>
+        <p>Preço: R$ 500,90</p>
+        <button onclick="adicionar(500.90, 'Camisa Flamengo')">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <img src="https://th.bing.com/th/id/OPHS.ZLKUuT8HntYuHg474C474?w=248&h=248&c=17&o=5&pid=21.1" alt="Camisa">
+        <h3>Camisa Vasco da Gama</h3>
+        <p>Preço: R$ 20,90</p>
+        <button onclick="adicionar(20.90, 'Camisa Vasco da Gama')">Adicionar</button>
+      </div>
+      <div class="produto">
+        <img src="https://th.bing.com/th/id/OIP.bHXgRgGEyyi6nU26aPEtyAHaHa?w=192&h=192&c=7&r=0&o=7&pid=1.7&rm=3" alt="Tênis">
+        <h3>Tênis Esportivo</h3>
+        <p>Preço: R$ 199,90</p>
+        <button onclick="adicionar(199.90, 'Tênis Esportivo')">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <img src="https://th.bing.com/th/id/OIP.CU6PUFrRPtl6rfBDfM79qQHaJ2?w=155&h=207&c=7&r=0&o=7&pid=1.7&rm=3" alt="Camisa">
+        <h3>Camisa Polo</h3>
+        <p>Preço: R$ 79,90</p>
+        <button onclick="adicionar(79.90, 'Camisa Polo')">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <img src="https://th.bing.com/th/id/OIP.bEoCcA0pBWIAcMr_OoC4TwHaG6?w=219&h=205&c=7&r=0&o=7&pid=1.7&rm=3" alt="Relógio">
+        <h3>Relógio Digital</h3>
+        <p>Preço: R$ 149,90</p>
+        <button onclick="adicionar(149.90, 'Relógio Digital')">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <img src="https://th.bing.com/th/id/OIP.W1RSZliceSVRvMERqVvCYQHaHa?w=219&h=219&c=7&r=0&o=7&pid=1.7&rm=3" alt="Boné">
+        <h3>Boné</h3>
+        <p>Preço: R$ 49,90</p>
+        <button onclick="adicionar(49.90, 'Boné')">Adicionar</button>
+      </div>
+    </div>
+
+    <div id="carrinho">
+      <h2>Carrinho</h2>
+      <ul id="itens"></ul>
+      <p id="total">Total: R$ 0,00</p>
+      <button onclick="limpar()">Limpar Carrinho</button>
+    </div>
+  </main>
+
+  <script>
+    let total = 0;
+    let itens = [];
+
+    function adicionar(valor, nome) {
+      total += valor;
+      itens.push(nome);
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById('itens');
+      const totalEl = document.getElementById('total');
+      lista.innerHTML = '';
+      itens.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        lista.appendChild(li);
+      });
+      totalEl.textContent = 'Total: R$ ' + total.toFixed(2).replace('.', ',');
+    }
+
+    function limpar() {
+      total = 0;
+      itens = [];
+      atualizarCarrinho();
+    }
+  </script>
+</body>
+</html>
